@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+/* Hide default eye icon in Edge and Chrome */
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}
