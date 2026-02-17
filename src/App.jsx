@@ -13,13 +13,13 @@ import Order from "./pages/Order/Order";
 import AllProducts from "./pages/AllProducts/Allproducts";
 import Dashboard from "./pages/Admin/dashboard/Dashboard";
 import NoPage from "./pages/404/NoPage";
-import Login from "./pages/Registeration/login";
+import Login from "./pages/Registeration/Login";
 import Siginup from "./pages/Registeration/Siginup";
 import Productinfo from "./pages/Productinfo/Productinfo";
 import Checkout from "./pages/Checkout/checkout";
 
 // Context & Protected Routes
-import State from "./context/state";
+import State from "./context/State";
 import { ProtectedRoute } from "./protectedRoute/ProtectedRoute";
 import { ProtectedRouteForAdmin } from "./protectedRoute/ProtectedRouteForAdmin";
 import { PublicRoute } from "./PublicRoute/PublicRoute";
