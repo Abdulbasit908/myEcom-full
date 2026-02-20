@@ -3,13 +3,12 @@ import { Link, useNavigate } from 'react-router-dom';
 import { FaEnvelope, FaLock, FaGoogle, FaArrowRight, FaSun, FaMoon, FaEye, FaEyeSlash } from 'react-icons/fa';
 import myContext from '../../context/Mycontext';
 import { toast } from 'react-toastify';
-import { signInWithEmailAndPassword, signInWithPopup } from 'firebase/auth';
-import { auth, fireDB, googleProvider } from '../../firebase/firebaseConfig';
+import { signInWithEmailAndPassword } from 'firebase/auth';
+import { auth, fireDB } from '../../firebase/firebaseConfig';
 import { doc, getDoc } from 'firebase/firestore';
 
 const Login = () => {
   const context = useContext(myContext);
-  // Safety check for context
   const { mode, toggleMode, loading, setLoading } = context;
   
   const navigate = useNavigate();
@@ -39,47 +38,27 @@ const Login = () => {
         const userData = userDoc.data();
         localStorage.setItem('user', JSON.stringify(userData)); // Store user info
         
-        
         toast.success("Login Successful!");
         setLoading(false);
         
-        // Redirect: Agar Admin hai toh dashboard, warna Home page ("/")
+        // Redirect logic
         if (userData.role === 'Admin') {
           navigate('/admin-dashboard', { replace: true });
         } else {
           navigate('/', { replace: true });
         }
+      } else {
+        setLoading(false);
+        toast.error("User data not found in database.");
       }
     } catch (error) {
       console.error(error);
       setLoading(false);
-      if (error.code === 'auth/user-not-found' || error.code === 'auth/invalid-credential') {
+      if (error.code === 'auth/invalid-credential' || error.code === 'auth/user-not-found') {
         toast.error("Invalid email or password.");
       } else {
         toast.error("Login failed. Please try again.");
       }
-    }
-  };
-
-  // --- 2. GOOGLE LOGIN ---
-  const handleGoogleLogin = async () => {
-    setLoading(true);
-    try {
-      const result = await signInWithPopup(auth, googleProvider);
-      const userDoc = await getDoc(doc(fireDB, "users", result.user.uid));
-      
-      if (userDoc.exists()) {
-        localStorage.setItem('user', JSON.stringify(userDoc.data()));
-        toast.success("Google Login Successful!");
-        navigate('/', { replace: true });
-      } else {
-        toast.warn("Account not found. Please Sign Up first.");
-        navigate('/signup');
-      }
-      setLoading(false);
-    } catch (error) {
-      toast.error("Google Sign-in failed");
-      setLoading(false);
     }
   };
 
@@ -179,14 +158,15 @@ const Login = () => {
                <div className="h-px bg-gray-200 grow opacity-30"></div>
             </div>
 
+            {/* Google Button - Disabled Coming Soon */}
             <button
-              onClick={handleGoogleLogin}
+              disabled={true}
               type="button"
-              className={`w-full py-3 flex items-center justify-center gap-3 rounded-xl border font-bold text-sm transition-all ${
-                mode === 'dark' ? 'bg-gray-800 border-gray-600 text-white hover:bg-gray-700' : 'bg-white border-gray-200 text-gray-700 hover:bg-gray-50'
+              className={`w-full py-3 flex items-center justify-center gap-3 rounded-xl border font-bold text-sm transition-all opacity-60 cursor-not-allowed ${
+                mode === 'dark' ? 'bg-gray-700 border-gray-600 text-gray-400' : 'bg-gray-100 border-gray-200 text-gray-400'
               }`}
             >
-              <FaGoogle className="text-red-500" /> Google
+              <FaGoogle className="grayscale" /> Google (Coming Soon)
             </button>
           </form>
         </div>
